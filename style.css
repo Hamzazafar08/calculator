@@ -1,0 +1,221 @@
+/* ===== RESET & BASE ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Roboto', sans-serif;
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 1.5rem;
+}
+
+/* ===== CALCULATOR CONTAINER ===== */
+.calculator-container {
+  max-width: 480px;
+  width: 100%;
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  border-radius: 48px;
+  padding: 1.8rem;
+  box-shadow: 0 25px 45px rgba(0, 0, 0, 0.3), 0 0 0 1px rgba(255, 255, 255, 0.1);
+  transition: transform 0.3s ease;
+}
+
+.calculator-container:hover {
+  transform: translateY(-5px);
+}
+
+/* ===== HEADER ===== */
+.calculator-header {
+  text-align: center;
+  margin-bottom: 1.5rem;
+}
+
+.calculator-header h1 {
+  font-size: 2rem;
+  font-weight: 600;
+  color: #ffffff;
+  letter-spacing: -0.5px;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+}
+
+.subtitle {
+  font-size: 0.8rem;
+  color: #a0c4e8;
+  opacity: 0.8;
+}
+
+/* ===== DISPLAY AREA ===== */
+.display-area {
+  background: #0f172a;
+  border-radius: 28px;
+  padding: 1.2rem 1.5rem;
+  margin-bottom: 1.8rem;
+  box-shadow: inset 0 4px 8px rgba(0, 0, 0, 0.5), 0 2px 5px rgba(255, 255, 255, 0.05);
+  border: 1px solid #2d3a5e;
+}
+
+.calculator-display {
+  width: 100%;
+  background: transparent;
+  border: none;
+  font-size: 3rem;
+  font-weight: 600;
+  font-family: 'Fira Mono', 'Courier New', monospace;
+  color: #e2e8f0;
+  text-align: right;
+  outline: none;
+  letter-spacing: 2px;
+}
+
+.display-history {
+  text-align: right;
+  font-size: 0.8rem;
+  color: #7a8aa5;
+  margin-top: 0.3rem;
+  min-height: 1.2rem;
+  font-family: monospace;
+}
+
+/* ===== BUTTON GRID ===== */
+.button-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.8rem;
+}
+
+/* Base Button Styles */
+.btn {
+  padding: 1.2rem 0.5rem;
+  font-size: 1.4rem;
+  font-weight: 600;
+  border: none;
+  border-radius: 20px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  font-family: inherit;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #1e293b;
+  color: #f1f5f9;
+  box-shadow: 0 5px 0 #0f172a;
+}
+
+.btn:active {
+  transform: translateY(3px);
+  box-shadow: 0 2px 0 #0f172a;
+}
+
+/* Number Buttons */
+.number-btn {
+  background: #2d3748;
+  color: #f1f5f9;
+  box-shadow: 0 5px 0 #1a202c;
+}
+
+.number-btn:hover {
+  background: #3a4559;
+}
+
+/* Operator Buttons (+, -, ×, ÷) */
+.operator-btn {
+  background: #f59e0b;
+  color: #1a1a2e;
+  box-shadow: 0 5px 0 #b45309;
+  font-size: 1.8rem;
+  font-weight: 700;
+}
+
+.operator-btn:hover {
+  background: #fbbf24;
+}
+
+/* Function Buttons (C, AC, %) */
+.function-btn {
+  background: #475569;
+  color: #f1f5f9;
+  box-shadow: 0 5px 0 #334155;
+}
+
+.function-btn:hover {
+  background: #5a6a85;
+}
+
+/* Equals Button */
+.equals-btn {
+  background: #10b981;
+  color: white;
+  box-shadow: 0 5px 0 #047857;
+  font-size: 1.8rem;
+  font-weight: 700;
+}
+
+.equals-btn:hover {
+  background: #34d399;
+}
+
+/* Zero Button (spans slightly larger visually) */
+.zero-btn {
+  background: #2d3748;
+}
+
+/* Footer */
+.calculator-footer {
+  text-align: center;
+  margin-top: 1.5rem;
+  font-size: 0.7rem;
+  color: #7a8aa5;
+  padding-top: 1rem;
+  border-top: 1px solid #2d3a5e;
+}
+
+/* ===== KEYBOARD SHORTCUT INDICATOR ===== */
+.btn:focus-visible {
+  outline: 3px solid #f59e0b;
+  outline-offset: 2px;
+}
+
+/* ===== RESPONSIVE DESIGN ===== */
+@media (max-width: 500px) {
+  .calculator-container {
+    padding: 1.2rem;
+    border-radius: 32px;
+  }
+  
+  .calculator-display {
+    font-size: 2.2rem;
+  }
+  
+  .btn {
+    padding: 1rem 0.3rem;
+    font-size: 1.2rem;
+    border-radius: 16px;
+  }
+  
+  .operator-btn,
+  .equals-btn {
+    font-size: 1.5rem;
+  }
+  
+  .button-grid {
+    gap: 0.6rem;
+  }
+}
+
+@media (max-width: 380px) {
+  .btn {
+    padding: 0.8rem 0.2rem;
+    font-size: 1rem;
+  }
+  
+  .calculator-display {
+    font-size: 1.8rem;
+  }
+}

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <meta name="description" content="A beautiful and fully functional basic calculator">
+  <title>Calculator | Basic Arithmetic</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="calculator-container">
+    <!-- Calculator Header -->
+    <div class="calculator-header">
+      <h1>🧮 Calculator</h1>
+      <!-- <p class="subtitle">Basic Arithmetic</p> -->
+    </div>
+
+    <!-- Display Area -->
+    <div class="display-area">
+      <input type="text" id="display" class="calculator-display" readonly value="0">
+      <div class="display-history" id="historyDisplay"></div>
+    </div>
+
+    <!-- Button Grid -->
+    <div class="button-grid">
+      <!-- Row 1: Clear, Reset, %, / -->
+      <button class="btn function-btn" id="clearBtn">C</button>
+      <button class="btn function-btn" id="resetBtn">AC</button>
+      <button class="btn function-btn" id="percentBtn">%</button>
+      <button class="btn operator-btn" id="divideBtn">÷</button>
+
+      <!-- Row 2: 7, 8, 9, * -->
+      <button class="btn number-btn" id="btn7">7</button>
+      <button class="btn number-btn" id="btn8">8</button>
+      <button class="btn number-btn" id="btn9">9</button>
+      <button class="btn operator-btn" id="multiplyBtn">×</button>
+
+      <!-- Row 3: 4, 5, 6, - -->
+      <button class="btn number-btn" id="btn4">4</button>
+      <button class="btn number-btn" id="btn5">5</button>
+      <button class="btn number-btn" id="btn6">6</button>
+      <button class="btn operator-btn" id="subtractBtn">−</button>
+
+      <!-- Row 4: 1, 2, 3, + -->
+      <button class="btn number-btn" id="btn1">1</button>
+      <button class="btn number-btn" id="btn2">2</button>
+      <button class="btn number-btn" id="btn3">3</button>
+      <button class="btn operator-btn" id="addBtn">+</button>
+
+      <!-- Row 5: 0, 00, ., = -->
+      <button class="btn number-btn zero-btn" id="btn0">0</button>
+      <button class="btn number-btn" id="btn00">00</button>
+      <button class="btn number-btn" id="decimalBtn">.</button>
+      <button class="btn equals-btn" id="equalsBtn">=</button>
+    </div>
+
+    <!-- Footer Note -->
+    <!-- <div class="calculator-footer">
+      <p>⌨️ Keyboard support | ✅ Basic operations</p>
+    </div> -->
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
